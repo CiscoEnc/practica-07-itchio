@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08151b">
-  <title>Observatorio Global de Cultivos · Práctica 06</title>
+  <title>Observatorio Global de Cultivos · Práctica 07</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script type="importmap">
@@ -13,14 +13,20 @@
   <script type="module" src="main.js"></script>
 </head>
 <body>
+  <div id="demoBanner" class="demo-banner" hidden>
+    <span>⚡ <strong>Modo demo: datos precargados</strong> — El servidor no respondió; mostrando datos reales locales.</span>
+    <button id="retryBackendBtn" type="button">↻ Reintentar</button>
+  </div>
+
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Inicio Observatorio Global">
+      <a class="brand" href="./" aria-label="Inicio Observatorio Global">
         <span class="brand-mark">✳</span>
         <span><strong>PHYTO<span>ATLAS</span></strong><small>OBSERVATORIO GLOBAL DE CULTIVOS</small></span>
       </a>
       <div class="topbar-right">
-        <span class="course-tag">PRÁCTICA 06 <i>·</i> GEOVISUALIZACIÓN</span>
+        <button id="openCreditsBtn" class="small-tool" type="button">ⓘ Créditos</button>
+        <span class="course-tag">PRÁCTICA 07 <i>·</i> GEOVISUALIZACIÓN</span>
         <span id="apiStatus" class="status-chip pending"><i></i><span>Comprobando servicios…</span></span>
       </div>
     </header>
@@ -100,8 +106,23 @@
 
       <section class="source-strip panel"><div><p class="eyebrow">TRANSPARENCIA DE DATOS</p><h2>Qué aporta cada fuente</h2></div><div class="source-item"><strong>Open-Meteo</strong><span>Temperatura, precipitación prevista, radiación y ET₀ a corto plazo.</span><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Documentación ↗</a></div><div class="source-item"><strong>NASA POWER</strong><span>Resumen del año calendario anterior: temperatura, precipitación y radiación diaria.</span><a href="https://power.larc.nasa.gov/docs/services/api/temporal/daily/" target="_blank" rel="noopener">Documentación ↗</a></div><div class="source-item"><strong>GBIF</strong><span>Registros de ocurrencia georreferenciados y clave taxonómica.</span><a href="https://techdocs.gbif.org/en/openapi/v1/occurrence" target="_blank" rel="noopener">Documentación ↗</a></div><div class="source-item"><strong>SoilGrids / ISRIC</strong><span>Propiedades de suelo a escala global; puede estar temporalmente no disponible.</span><a href="https://rest.isric.org/soilgrids/v2.0/docs" target="_blank" rel="noopener">Estado y docs ↗</a></div></section>
     </main>
-    <footer class="footer"><span>PHYTOATLAS · PRÁCTICA 06</span><span>Los índices son educativos y no sustituyen análisis de campo ni asesoría agronómica.</span><span id="footerDbStatus">Conectando con el servidor…</span></footer>
+    <footer class="footer"><span>PHYTOATLAS · PRÁCTICA 07 · Desarrollado por <strong>Claudio Nathaniel Suárez del Real Ramírez</strong> y <strong>Francisco Encarnación Barragán</strong> · Clase del <strong>Prof. José Luis David Bonilla</strong></span><span>Los índices son educativos y no sustituyen análisis de campo ni asesoría agronómica.</span><span id="footerDbStatus">Conectando con el servidor…</span></footer>
   </div>
+
+  <div id="creditsModal" class="modal-backdrop" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+      <div class="section-title-row">
+        <div><p class="eyebrow">CRÉDITOS DEL PROYECTO</p><h2 id="creditsTitle">PHYTOATLAS · Observatorio Global de Cultivos</h2></div>
+        <button id="closeCreditsBtn" class="small-tool" type="button">✕ Cerrar</button>
+      </div>
+      <div class="credits-body">
+        <p><strong>Desarrollado por:</strong> Claudio Nathaniel Suárez del Real Ramírez y Francisco Encarnación Barragán.</p>
+        <p><strong>Contexto académico:</strong> Proyecto realizado para la clase impartida por el <strong>Profesor José Luis David Bonilla</strong>.</p>
+        <p><strong>Herramientas utilizadas:</strong> Three.js, Chart.js, HTML5, CSS3, JavaScript ES6+, PHP 8, FlightPHP, MySQL y las APIs de Open-Meteo, NASA POWER, GBIF e ISRIC SoilGrids.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

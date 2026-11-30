@@ -1,5 +1,18 @@
 <?php
 declare(strict_types=1);
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '' && preg_match('/^https?:\/\/(localhost(:\d+)?|127\.0\.0\.1(:\d+)?|([a-z0-9-]+\.)?itch\.zone|([a-z0-9-]+\.)?hwcdn\.net|itch\.io)$/i', $origin)) {
+    header("Access-Control-Allow-Origin: {$origin}");
+    header('Vary: Origin');
+} else {
+    header('Access-Control-Allow-Origin: *');
+}
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Accept');
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');

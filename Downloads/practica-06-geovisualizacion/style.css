@@ -6,3 +6,19 @@
 @media(max-width:560px){.app-shell{padding:0 10px 16px}.topbar{align-items:flex-start;flex-direction:column;padding:13px 0;gap:11px}.topbar-right{width:100%;justify-content:space-between}.brand-mark{width:36px;height:36px}.brand strong{font-size:14px}.intro-row h1{font-size:28px}.globe-head{padding:14px 13px 9px;align-items:flex-start}.globe-head h2{font-size:15px}.globe-tools{flex-direction:column;align-items:flex-end;gap:6px}.drag-hint{max-width:160px;text-align:right;line-height:1.4}.globe-wrap{min-height:390px}#globeCanvas{min-height:390px}.globe-legend{left:10px;bottom:10px;gap:7px}.globe-legend span{font-size:8px}.globe-footer{flex-direction:column;gap:5px;font-size:8px}.control-panel,.inspector-panel,.comparison-panel,.ranking-panel{padding:13px}.inspector-panel{display:flex}.comparison-cards{gap:7px}.compare-card{padding:10px}.compare-card-top strong{font-size:10px}.compare-score strong{font-size:24px}.source-strip{grid-template-columns:1fr}.source-strip>div:first-child{grid-column:auto}.source-item{padding:9px 0 0;border-left:0;border-top:1px solid var(--line)}.footer{flex-direction:column;line-height:1.5}.data-tag{display:none}}
 
 .species-rank-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;margin-bottom:8px}.species-rank-heading h3{font-family:Manrope,sans-serif;font-size:11px;margin:0}.compact-ranking .rank-row{padding:7px 8px}.compact-ranking .rank-num{width:21px;height:21px}
+.demo-banner {
+  background: #47320a; border-bottom: 1px solid #f3c76a; color: #fff3d6;
+  padding: .6rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+  gap: .75rem; font-size: .85rem; position: sticky; top: 0; z-index: 90;
+}
+.demo-banner[hidden], .modal-backdrop[hidden] { display: none; }
+.demo-banner button {
+  background: rgba(243,199,106,.2); border: 1px solid #f3c76a; color: #fff3d6;
+  padding: .3rem .75rem; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(4,12,16,.82);
+  display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 120;
+}
+.modal-card { max-width: 520px; width: 100%; border: 1px solid rgba(119,224,161,.35); }
+.credits-body { margin-top: 1rem; display: flex; flex-direction: column; gap: .65rem; font-size: .9rem; line-height: 1.5; }
