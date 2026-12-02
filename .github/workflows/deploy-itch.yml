@@ -15,8 +15,10 @@ jobs:
       - name: Preparar paquete limpio para itch.io (dist/)
         run: |
           mkdir -p dist
-          cp Downloads/practica-06-geovisualizacion/index.html Downloads/practica-06-geovisualizacion/style.css Downloads/practica-06-geovisualizacion/main.js Downloads/practica-06-geovisualizacion/api-client.js dist/
-          cp -r Downloads/practica-06-geovisualizacion/assets Downloads/practica-06-geovisualizacion/data dist/
+          APP_DIR=$(dirname "$(find . -maxdepth 4 -name "index.html" | head -n 1)")
+          echo "Carpeta detectada: $APP_DIR"
+          cp "$APP_DIR/index.html" "$APP_DIR/style.css" "$APP_DIR/main.js" "$APP_DIR/api-client.js" dist/
+          cp -r "$APP_DIR/assets" "$APP_DIR/data" dist/
 
       - name: Instalar Butler CLI
         run: |
@@ -29,10 +31,9 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
+          VERSION_FILE=$(find . -maxdepth 4 -name "VERSION.txt" | head -n 1)
           VERSION_ARG=""
-          if [ -f "Downloads/practica-06-geovisualizacion/VERSION.txt" ]; then
-            VERSION_ARG="--userversion-file Downloads/practica-06-geovisualizacion/VERSION.txt"
-          elif [ -f "VERSION.txt" ]; then
-            VERSION_ARG="--userversion-file VERSION.txt"
+          if [ -n "$VERSION_FILE" ]; then
+            VERSION_ARG="--userversion-file $VERSION_FILE"
           fi
           butler push dist ${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5 $VERSION_ARG
