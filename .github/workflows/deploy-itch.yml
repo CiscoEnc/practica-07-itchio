@@ -15,8 +15,8 @@ jobs:
       - name: Preparar paquete limpio para itch.io (dist/)
         run: |
           mkdir -p dist
-          cp index.html style.css main.js api-client.js dist/
-          cp -r assets data dist/
+          cp Downloads/practica-06-geovisualizacion/index.html Downloads/practica-06-geovisualizacion/style.css Downloads/practica-06-geovisualizacion/main.js Downloads/practica-06-geovisualizacion/api-client.js dist/
+          cp -r Downloads/practica-06-geovisualizacion/assets Downloads/practica-06-geovisualizacion/data dist/
 
       - name: Instalar Butler CLI
         run: |
@@ -29,4 +29,10 @@ jobs:
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
         run: |
-          butler push dist ${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5 --userversion-file VERSION.txt
+          VERSION_ARG=""
+          if [ -f "Downloads/practica-06-geovisualizacion/VERSION.txt" ]; then
+            VERSION_ARG="--userversion-file Downloads/practica-06-geovisualizacion/VERSION.txt"
+          elif [ -f "VERSION.txt" ]; then
+            VERSION_ARG="--userversion-file VERSION.txt"
+          fi
+          butler push dist ${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5 $VERSION_ARG
