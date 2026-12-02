@@ -1,6 +1,15 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
+import {
+  SPECIES_CATALOG,
+  searchPlaces,
+  getGlobalOccurrences,
+  runLiveGeoAnalysis,
+  saveAnalysisLocally,
+  getSavedAnalysisById,
+  getLocalHistory,
+  getLocalReports
+} from './api-client.js';
 const $ = (id) => document.getElementById(id);
 const API = ['localhost', '127.0.0.1'].includes(window.location.hostname)
   ? '/api'
@@ -26,21 +35,46 @@ function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 function fmt(value,digits=1){return value===null||value===undefined||value===''||!Number.isFinite(Number(value))?'—':Number(value).toLocaleString('es-MX',{maximumFractionDigits:digits,minimumFractionDigits:0});}
 function notify(message,error=false){const n=$('toast');n.textContent=message;n.classList.toggle('error',error);n.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('show'),4200);}
 
-async function api(path,options={},timeoutMs=12000){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),timeoutMs);
-  try{
-    const res=await fetch(`${API}${path}`,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json','Content-Type':'application/json',...(options.headers||{})},...options});
-    const text=await res.text();
-    let data;
-    try{data=text?JSON.parse(text):{};}catch{throw new Error(`La API no devolvió JSON válido (HTTP ${res.status}).`);}
-    if(!res.ok)throw new Error(data.error||`Error HTTP ${res.status}`);
-    return data;
-  }finally{
-    clearTimeout(timer);
-  }
-}
+async function api(path, options = {}) {
+  const url = new URL(path, 'http://local.app');
+  const pathname = url.pathname;
+  const params = url.searchParams;
 
+  if (pathname === '/health') {
+    return { ok: true, database: 'connected' };
+  }
+  if (pathname === '/especies') {
+    return { data: SPECIES_CATALOG };
+  }
+  if (pathname === '/geo/buscar') {
+    return await searchPlaces(params.get('name') || '');
+  }
+  if (pathname === '/geo/ocurrencias') {
+    return await getGlobalOccurrences(params.get('species_id'), params.get('limit') || 120);
+  }
+  if (pathname === '/geo/analisis' && (options.method || 'GET').toUpperCase() === 'GET') {
+    return await runLiveGeoAnalysis(
+      Number(params.get('lat')),
+      Number(params.get('lon')),
+      Number(params.get('species_id')),
+      params.get('place') || ''
+    );
+  }
+  if (pathname === '/geo/analisis' && (options.method || '').toUpperCase() === 'POST') {
+    return saveAnalysisLocally(JSON.parse(options.body));
+  }
+  if (pathname.startsWith('/geo/analisis/')) {
+    const id = Number(pathname.split('/').pop());
+    return getSavedAnalysisById(id);
+  }
+  if (pathname === '/geo/historial') {
+    return { data: getLocalHistory(Number(params.get('limit') || 12)) };
+  }
+  if (pathname === '/geo/reportes') {
+    return getLocalReports();
+  }
+  throw new Error(`Ruta no soportada: ${pathname}`);
+}
 async function ensureDemoData(){
   if(state.demoData)return state.demoData;
   const res=await fetch('./data/demo.json',{cache:'no-store'});

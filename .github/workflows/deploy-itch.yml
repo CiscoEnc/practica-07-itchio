@@ -1,0 +1,32 @@
+name: Deploy PhytoAtlas to itch.io
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Preparar paquete limpio para itch.io (dist/)
+        run: |
+          mkdir -p dist
+          cp index.html style.css main.js api-client.js dist/
+          cp -r assets data dist/
+
+      - name: Instalar Butler CLI
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip
+          chmod +x butler
+          sudo mv butler /usr/local/bin/
+
+      - name: Publicar en itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          butler push dist ${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5 --userversion-file VERSION.txt

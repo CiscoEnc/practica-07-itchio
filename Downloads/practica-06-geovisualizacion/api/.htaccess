@@ -1,4 +1,4 @@
-Options -Indexes
-<FilesMatch "^(config\.php|composer\.(json|lock)|requests\.http)$">
-  Require all denied
-</FilesMatch>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

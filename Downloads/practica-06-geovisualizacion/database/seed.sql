@@ -1,5 +1,5 @@
 -- Datos iniciales para probar catálogo, A/B, historial, mediciones y reportes.
-USE practica06_geovisualizacion;
+-- USE practica06_geovisualizacion;
 SET NAMES utf8mb4;
 
 INSERT IGNORE INTO especies (id,nombre,nombre_cientifico,categoria,tasa_base,capacidad_carga,altura_max_cm,biomasa_max_g,temp_min,temp_max,temp_opt,agua_opt,luz_opt,nutrientes_opt,co2_opt,dias_madurez,color_hex,descripcion) VALUES

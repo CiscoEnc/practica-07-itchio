@@ -1,8 +1,8 @@
 -- Práctica 06: Observatorio Global de Cultivos
 -- Importar SOLO en una base nueva llamada practica06_geovisualizacion.
 -- Integra tablas de simulación del proyecto anterior y las nuevas tablas geoespaciales.
-CREATE DATABASE IF NOT EXISTS practica06_geovisualizacion CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE practica06_geovisualizacion;
+-- CREATE DATABASE IF NOT EXISTS practica06_geovisualizacion CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE practica06_geovisualizacion;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS geo_analisis;
